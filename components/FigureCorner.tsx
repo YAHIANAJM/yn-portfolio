@@ -42,7 +42,7 @@ export default function FigureCorner() {
   };
 
   const showBubble = isActive || (!isActive && frameIndex >= 1);
-  const bubbleText = tapped && !hovered ? "Hey ! 👋" : hovered ? "Hello ! 👋" : "Why takes too long ?";
+  const bubbleText = tapped && !hovered ? "Hey ! 👋" : hovered ? "Hello ! 👋" : "Open to remote work";
   const bubbleColor = isActive ? "#A8264A" : "rgba(17,24,40,0.55)";
 
   return (

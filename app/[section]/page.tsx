@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Home from "@/app/page";
 import ScrollOnMount from "@/components/ScrollOnMount";
 
-const VALID_SECTIONS = ["about", "fits", "code", "beyond", "agency", "contact", "testimonials"];
+const VALID_SECTIONS = ["about", "fits", "code", "experience", "skills", "beyond", "agency", "contact", "testimonials"];
 
 export function generateStaticParams() {
   return VALID_SECTIONS.map(section => ({ section }));

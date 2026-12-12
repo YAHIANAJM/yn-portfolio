@@ -6,14 +6,14 @@ import { usePathname } from "next/navigation";
 import { useMusic } from "./MusicProvider";
 
 const navLinks = [
-  { href: "/about",   section: "about",   label: "Work"    },
-  { href: "/fits",    section: "fits",    label: "Style"   },
-  { href: "/beyond",  section: "beyond",  label: "Stack"   },
-  { href: "/agency",  section: "agency",  label: "Agency"  },
-  { href: "/contact", section: "contact", label: "Contact" },
+  { href: "/code",       section: "code",       label: "Work"       },
+  { href: "/experience", section: "experience", label: "Experience" },
+  { href: "/skills",     section: "skills",     label: "Skills"     },
+  { href: "/about",      section: "about",      label: "About"      },
+  { href: "/contact",    section: "contact",    label: "Contact"    },
 ];
 
-const SECTION_PATHS = ["/", "/about", "/fits", "/code", "/beyond", "/agency", "/contact", "/testimonials"];
+const SECTION_PATHS = ["/", "/about", "/fits", "/code", "/experience", "/skills", "/beyond", "/agency", "/contact", "/testimonials"];
 
 function PrevIcon() {
   return (
@@ -231,7 +231,7 @@ export default function Header({ floating = false }: { floating?: boolean }) {
         }
       >
         <nav className={`flex justify-between items-center w-full px-margin-desktop ${floating ? "py-3" : "py-5"}`}>
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-6 lg:gap-8">
             {navLinks.map(({ href, section, label }) => {
               const isActive = isHome && activeSection === section;
               return (
@@ -253,7 +253,18 @@ export default function Header({ floating = false }: { floating?: boolean }) {
               );
             })}
           </div>
-          <MusicPill />
+          <div className="flex items-center gap-3">
+            <a
+              href="/cv-yahia-najm.pdf"
+              download
+              data-cursor-hover
+              className="border border-deep-navy/70 text-deep-navy hover:bg-deep-navy hover:text-paper-white transition-colors duration-300 tracking-[0.18em] uppercase text-[11px] font-bold px-4 h-9 flex items-center rounded-full"
+              style={{ fontFamily: "var(--font-dm-sans)" }}
+            >
+              CV
+            </a>
+            <MusicPill />
+          </div>
         </nav>
       </header>
 

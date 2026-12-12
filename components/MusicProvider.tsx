@@ -8,8 +8,6 @@ export const TRACKS = [
   { src: "/outfits/music/sigmamusicart-jazz-lounge-relaxing-background-music-514554.mp3",    title: "Jazz Lounge II"    },
 ];
 
-const UNLOCK_EVENTS = ["click", "touchstart", "pointerdown", "keydown"] as const;
-
 interface MusicCtx {
   playing: boolean;
   blocked: boolean;
@@ -28,7 +26,7 @@ const MusicContext = createContext<MusicCtx>({
 export function MusicProvider({ children }: { children: React.ReactNode }) {
   const mediaRef = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(false);
-  const [blocked, setBlocked] = useState(false);
+  const [blocked] = useState(false);
   const [trackIdx, setTrackIdx] = useState(0);
 
   useEffect(() => {
@@ -39,17 +37,8 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     v.playsInline = true;
     mediaRef.current = v;
 
-    v.play()
-      .then(() => { v.muted = false; setPlaying(true); })
-      .catch(() => {
-        setBlocked(true);
-        const unlock = () => {
-          v.muted = false;
-          v.play().then(() => { setPlaying(true); setBlocked(false); }).catch(() => {});
-          UNLOCK_EVENTS.forEach((e) => document.removeEventListener(e, unlock));
-        };
-        UNLOCK_EVENTS.forEach((e) => document.addEventListener(e, unlock));
-      });
+    // Music is opt-in: nothing plays until the visitor presses play in the header.
+    v.muted = false;
 
     return () => { v.pause(); };
   }, []);

@@ -1,104 +1,136 @@
-"use client";
-
 import Image from "next/image";
 import ScrollReveal from "./ScrollReveal";
+import { profile, heroStack } from "@/lib/content";
 
-const heroPanels = [
-  { src: "/outfits/outfit-8.jpg",       phone: "/outfits/phone/outfit-8.jpg",   alt: "Outfit look 1" },
-  { src: "/outfits/outfit-4.jpg",       phone: "/outfits/phone/outfit-4.jpg",   alt: "Outfit look 2" },
-  { src: "/outfits/outfit-17.jpg",      phone: "/outfits/phone/outfit-17.jpg",  alt: "Outfit look 3" },
-  { src: "/outfits/outfit-5.jpg",       phone: "/outfits/phone/outfit-5.jpg",   alt: "Outfit look 4" },
-];
+const label = { fontFamily: "var(--font-dm-sans)" } as const;
 
 export default function HeroSection() {
   return (
-    <section className="min-h-screen flex items-start md:items-center justify-center bg-vintage-cream relative overflow-hidden">
-
-      {/* ── Mobile: stacked vertically ── */}
-      <div className="md:hidden absolute top-[16px] bottom-[70px] left-[12px] right-[12px] flex flex-col overflow-hidden rounded-2xl">
-        {heroPanels.map((panel, i) => (
-          <div key={i} className="relative flex-1">
-            <Image
-              src={panel.phone}
-              alt={panel.alt}
-              fill
-              className="object-cover object-top"
-              sizes="100vw"
-            />
-            {i < heroPanels.length - 1 && (
-              <div className="absolute left-0 right-0 bottom-0 h-px bg-cherry-glow/60 z-10" />
-            )}
+    <section
+      id="hero"
+      className="relative min-h-screen bg-deep-navy text-paper-white overflow-hidden flex items-center"
+      style={{
+        backgroundImage:
+          "radial-gradient(ellipse 60% 50% at 85% 20%, rgba(168,38,74,0.22), transparent 70%), radial-gradient(ellipse 50% 40% at 0% 100%, rgba(200,169,126,0.10), transparent 70%)",
+      }}
+    >
+      <div className="w-full px-6 md:px-margin-desktop pt-40 pb-28 md:pt-36 md:pb-20 grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-gutter items-center">
+        {/* Text */}
+        <ScrollReveal className="md:col-span-7">
+          <div
+            className="inline-flex items-center gap-3 border border-warm-gold/30 rounded-full px-4 py-2 mb-8"
+            style={label}
+          >
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
+            </span>
+            <span className="tracking-[0.18em] uppercase text-[11px] font-bold text-paper-white/90">
+              Open to remote opportunities
+            </span>
           </div>
-        ))}
-        {/* Mobile overlays */}
-        <div className="absolute inset-0 bg-deep-navy/40 rounded-2xl pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-deep-navy/90 via-transparent to-transparent rounded-2xl pointer-events-none" />
-      </div>
 
-      {/* ── Desktop: side by side ── */}
-      <div className="hidden md:flex absolute top-[120px] bottom-[40px] left-[120px] right-[120px] overflow-hidden rounded-2xl">
-        {heroPanels.map((panel, i) => (
-          <div key={i} className="relative overflow-hidden flex-1">
-            <Image
-              src={panel.src}
-              alt={panel.alt}
-              fill
-              className="object-cover object-top"
-              priority={i < 2}
-              sizes="25vw"
-              style={i === 3 ? { objectPosition: "80% top" } : undefined}
-            />
-            {i < heroPanels.length - 1 && (
-              <div className="absolute right-0 top-0 bottom-0 w-px bg-cherry-glow/60 z-10" />
-            )}
-          </div>
-        ))}
-      </div>
+          <p
+            className="text-warm-gold tracking-[0.22em] uppercase text-[12px] md:text-[13px] font-bold mb-3"
+            style={label}
+          >
+            {profile.role} · {profile.location}
+          </p>
 
-      {/* Desktop overlays */}
-      <div className="hidden md:block absolute top-[120px] bottom-[40px] left-[120px] right-[120px] bg-deep-navy/40 z-10 rounded-2xl" />
-      <div className="hidden md:block absolute top-[120px] bottom-[40px] left-[120px] right-[120px] bg-gradient-to-t from-deep-navy/90 via-transparent to-transparent z-10 rounded-2xl" />
-
-      {/* Content */}
-      <ScrollReveal className="relative z-20 w-full px-6 md:px-margin-desktop flex flex-col md:flex-row items-end justify-between pt-52 md:pt-0">
-        <div className="mb-8 md:mb-0 text-center md:text-left md:-ml-8" style={{ transform: "translateY(-40px)" }}>
           <h1
-            className="text-[58px] sm:text-[72px] md:text-[120px] leading-none tracking-[-0.02em] uppercase"
+            className="text-[64px] sm:text-[88px] md:text-[128px] leading-[0.95] tracking-[-0.02em] uppercase"
             style={{ fontFamily: "var(--font-bebas)" }}
           >
-            <span style={{ color: "#A8264A" }}>YA</span><span className="text-paper-white">HIA NAJM</span>
+            <span style={{ color: "#A8264A" }}>YA</span>HIA NAJM
           </h1>
-          <p className="text-[20px] md:text-[28px] leading-[1.4] text-warm-gold mt-3 italic" style={{ fontFamily: "var(--font-garamond)" }}>
-            Learning fast. Dressing well.
-          </p>
-        </div>
-        {/* Desktop right-side info */}
-        <div className="hidden md:flex flex-col items-end gap-2 text-paper-white/90 tracking-[0.15em] uppercase text-[16px] font-bold"
-          style={{ fontFamily: "var(--font-dm-sans)", transform: "translateY(-100px)" }}>
-          <span>CASABLANCA, MORO<span style={{ color: "#A8264A" }}>CCO</span></span>
-          <span>22 YEARS OLD</span>
-          <span className="text-warm-gold">BUILDER · DRESSER · DREAMER</span>
-        </div>
-      </ScrollReveal>
 
-      {/* Mobile bottom-left info */}
-      <div className="md:hidden absolute z-30 flex flex-col items-start gap-1 px-6" style={{ top: "58vh", left: 0 }}>
-        <span className="text-paper-white/90 tracking-[0.15em] uppercase text-[13px] font-bold" style={{ fontFamily: "var(--font-dm-sans)" }}>
-          CASABLANCA, MORO<span style={{ color: "#A8264A" }}>CCO</span>
-        </span>
-        <span className="text-paper-white/90 tracking-[0.15em] uppercase text-[13px] font-bold" style={{ fontFamily: "var(--font-dm-sans)" }}>
-          22 YEARS OLD
-        </span>
-        <span className="text-warm-gold tracking-[0.15em] uppercase text-[13px] font-bold" style={{ fontFamily: "var(--font-dm-sans)" }}>
-          BUILDER · DRESSER · DREAMER
-        </span>
+          <p
+            className="text-[22px] md:text-[32px] leading-[1.3] text-paper-white/90 mt-5 max-w-2xl italic"
+            style={{ fontFamily: "var(--font-garamond)" }}
+          >
+            I build fast, polished web products end to end, from the interface to the API.
+          </p>
+
+          <p
+            className="text-[15px] md:text-[17px] leading-[1.7] text-paper-white/65 mt-5 max-w-xl"
+            style={label}
+          >
+            Software engineer at Tython and co-founder of the TecHermanos web agency. I work with
+            React, Next.js, Node.js and Laravel, and I&apos;m going deeper into AI and automation.
+          </p>
+
+          <div className="flex flex-wrap gap-2 mt-7">
+            {heroStack.map((s) => (
+              <span
+                key={s}
+                className="border border-paper-white/15 text-paper-white/80 px-3 py-1 text-[11px] tracking-[0.14em] uppercase font-bold"
+                style={label}
+              >
+                {s}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 mt-10">
+            <a
+              href="#code"
+              data-cursor-hover
+              className="bg-cherry-glow hover:bg-dark-cherry text-paper-white tracking-[0.2em] uppercase text-[12px] font-bold px-8 py-4 transition-colors duration-300"
+              style={label}
+            >
+              View my work
+            </a>
+            <a
+              href={profile.cv}
+              download
+              data-cursor-hover
+              className="border border-paper-white/40 hover:border-warm-gold hover:text-warm-gold text-paper-white tracking-[0.2em] uppercase text-[12px] font-bold px-8 py-4 transition-colors duration-300"
+              style={label}
+            >
+              Download CV
+            </a>
+            <a
+              href="#contact"
+              data-cursor-hover
+              className="text-paper-white/70 hover:text-warm-gold tracking-[0.2em] uppercase text-[12px] font-bold py-4 transition-colors duration-300"
+              style={label}
+            >
+              Get in touch →
+            </a>
+          </div>
+        </ScrollReveal>
+
+        {/* Portrait */}
+        <ScrollReveal className="md:col-span-5" delay={150}>
+          <div className="relative max-w-[260px] sm:max-w-sm md:max-w-none mx-auto md:ml-auto md:mr-0 md:w-[88%]">
+            <div className="absolute -inset-3 border border-warm-gold/30 translate-x-3 translate-y-3 pointer-events-none" />
+            <div className="relative aspect-[4/5] overflow-hidden bg-vintage-cream/10">
+              <Image
+                src="/outfits/outfit-4.jpg"
+                alt="Portrait of Yahia Najm"
+                fill
+                priority
+                className="object-cover object-top"
+                sizes="(max-width: 768px) 70vw, 36vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-deep-navy/70 via-transparent to-transparent" />
+              <div className="absolute left-4 right-4 bottom-4" style={label}>
+                <p className="tracking-[0.2em] uppercase text-[10px] font-bold text-warm-gold">Now</p>
+                <p className="text-[14px] md:text-[15px] font-bold text-paper-white">
+                  Software Engineer at Tython
+                </p>
+                <p className="text-[12px] text-paper-white/70">Co-founder, TecHermanos</p>
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
 
       {/* Scroll hint */}
-      <div className="absolute bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce z-20">
+      <div className="hidden md:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 animate-bounce z-20">
         <span
           className="text-paper-white/40 tracking-[0.2em] uppercase text-[9px]"
-          style={{ fontFamily: "var(--font-dm-sans)" }}
+          style={label}
         >
           SCROLL
         </span>

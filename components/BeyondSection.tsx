@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ScrollReveal from "./ScrollReveal";
 
 const interests = [
@@ -20,7 +21,7 @@ export default function BeyondSection() {
           className="text-warm-gold tracking-[0.2em] uppercase text-[11px] md:text-[12px] font-bold block mb-2"
           style={{ fontFamily: "var(--font-dm-sans)" }}
         >
-          MULTIDIMENSIONAL LIVING
+          OUTSIDE WORK
         </span>
       </ScrollReveal>
       <ScrollReveal delay={50}>
@@ -55,6 +56,17 @@ export default function BeyondSection() {
           </ScrollReveal>
         ))}
       </div>
+
+      <ScrollReveal delay={100}>
+        <Link
+          href="/full-potential"
+          data-cursor-hover
+          className="inline-block mt-10 md:mt-14 border border-paper-white/40 hover:border-warm-gold hover:text-warm-gold tracking-[0.2em] uppercase text-[12px] font-bold px-8 py-4 transition-colors duration-300"
+          style={{ fontFamily: "var(--font-dm-sans)" }}
+        >
+          See my full potential →
+        </Link>
+      </ScrollReveal>
     </section>
   );
 }

@@ -40,7 +40,7 @@ export default function Footer() {
           ))}
         </div>
         <p className="tracking-[0.15em] uppercase text-[10px] font-bold text-paper-white/40 text-center" style={{ fontFamily: "var(--font-dm-sans)" }}>
-          © 2025 YAHIA NAJM. ALL RIGHTS RESERVED.
+          © {new Date().getFullYear()} YAHIA NAJM. ALL RIGHTS RESERVED.
         </p>
       </div>
 
@@ -49,7 +49,7 @@ export default function Footer() {
         <div className="flex flex-col items-start gap-3">
           <div className="text-[64px] leading-none tracking-[0.05em] text-warm-gold" style={{ fontFamily: "var(--font-bebas)" }}>YN</div>
           <p className="tracking-[0.15em] uppercase text-[12px] font-bold text-paper-white/60" style={{ fontFamily: "var(--font-dm-sans)" }}>
-            © 2025 YAHIA NAJM. ALL RIGHTS RESERVED.
+            © {new Date().getFullYear()} YAHIA NAJM. ALL RIGHTS RESERVED.
           </p>
         </div>
         <div className="flex flex-wrap gap-8">

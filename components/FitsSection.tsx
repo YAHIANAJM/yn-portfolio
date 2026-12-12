@@ -49,7 +49,7 @@ export default function FitsSection() {
             className="text-warm-gold tracking-[0.2em] uppercase text-[11px] md:text-[12px] font-bold block mb-2"
             style={{ fontFamily: "var(--font-dm-sans)" }}
           >
-            CURATED GALLERY
+            OFF THE CLOCK
           </span>
           <h2
             className="text-[48px] md:text-[64px] leading-[1.1] tracking-[0.05em] text-deep-navy uppercase"

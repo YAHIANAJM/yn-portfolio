@@ -36,15 +36,31 @@ const ebGaramond = EB_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "YAHIA NAJM | Personal Portfolio",
+  title: "Yahia Najm | Full Stack Developer (React, Next.js, Node.js)",
   description:
-    "Yahia Najm — 22-year-old developer, fashion curator, and founder of Tec Hermanos. Based in Casablanca, Morocco.",
+    "Full stack developer based in Casablanca, Morocco. Software engineer at Tython and co-founder of the TecHermanos web agency. Open to remote opportunities.",
   openGraph: {
-    title: "YAHIA NAJM | Personal Portfolio",
-    description: "Learning fast. Dressing well.",
+    title: "Yahia Najm | Full Stack Developer",
+    description:
+      "Software engineer at Tython, co-founder of TecHermanos. React, Next.js, Node.js, Laravel. Open to remote opportunities.",
     locale: "en_US",
     type: "website",
   },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Yahia Najm",
+  jobTitle: "Full Stack Developer",
+  worksFor: { "@type": "Organization", name: "Tython" },
+  address: { "@type": "PostalAddress", addressLocality: "Casablanca", addressCountry: "MA" },
+  email: "mailto:yahyadev33@gmail.com",
+  sameAs: [
+    "https://github.com/YAHIANAJM",
+    "https://www.linkedin.com/in/yahya-najm-12490a362",
+    "https://techermanos.org",
+  ],
 };
 
 export default function RootLayout({
@@ -62,6 +78,10 @@ export default function RootLayout({
         precedence="default"
       />
       <body className="antialiased overflow-x-hidden">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <MobileIdleManager />
         {/* Fixed logo — top left, always visible */}
         <div data-mobile-ui className="mobile-logo" style={{ position: "fixed", top: "12px", left: "10px", zIndex: 60, width: 100, height: 100, borderRadius: "50%", background: "rgba(250,248,245,0.92)", backdropFilter: "blur(12px)", border: "1px solid rgba(200,169,126,0.25)", boxShadow: "0 2px 12px rgba(17,24,40,0.08)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
